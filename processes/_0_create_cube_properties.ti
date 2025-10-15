@@ -1,0 +1,4 @@
+#region Prolog
+CubeCreate( '}CubeProperties', '}Cubes', '}CubeProperties' );
+
+#endregion

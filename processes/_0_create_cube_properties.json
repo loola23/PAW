@@ -1,0 +1,15 @@
+{
+	"@type":"Process",
+	"Name":"_0_create_cube_properties",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"_0_create_cube_properties.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1759438678000",
+	"UIData": "_ParameterConstraints=e30=\f",
+	"VariablesUIData": []
+}
