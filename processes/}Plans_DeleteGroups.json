@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"}Plans_DeleteGroups",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"}Plans_DeleteGroups.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pPlan",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

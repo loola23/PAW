@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"}Plans_AddGroup",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"}Plans_AddGroup.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pGroup",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

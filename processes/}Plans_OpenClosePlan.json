@@ -1,0 +1,27 @@
+{
+	"@type":"Process",
+	"Name":"}Plans_OpenClosePlan",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"}Plans_OpenClosePlan.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pPlan",
+			"Prompt":"Name Workflow to unlock",
+			"Value":"Workflow1",
+			"Type":"String"
+		},
+		{
+			"Name":"pLock",
+			"Prompt":"0=Unlock, 1=Lock",
+			"Value":0,
+			"Type":"Numeric"
+		}
+	],
+	"Variables":[]
+}

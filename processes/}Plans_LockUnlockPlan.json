@@ -1,0 +1,27 @@
+{
+	"@type":"Process",
+	"Name":"}Plans_LockUnlockPlan",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"}Plans_LockUnlockPlan.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pPlan",
+			"Prompt":"",
+			"Value":"Forecast",
+			"Type":"String"
+		},
+		{
+			"Name":"pLock",
+			"Prompt":"",
+			"Value":1,
+			"Type":"Numeric"
+		}
+	],
+	"Variables":[]
+}

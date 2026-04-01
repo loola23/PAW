@@ -1,0 +1,27 @@
+#region Prolog
+vNow           = TIMST (NOW(), '\Y-\m-\d \h:\i:\s' );
+vUser           = TM1User();
+
+vCommentCube = '}Plans_' | pPlan | '_Comments';
+vCurrentCommentLine = CellGetN( '}Plans_Control', pPlan, 'Comment Index' );
+vCurrentCommentLineString = NumberToString( vCurrentCommentLine );
+
+CellPutS( pPlan, vCommentCube, pTask, vCurrentCommentLineString, 'Plan' );
+CellPutS( pNode, vCommentCube, pTask, vCurrentCommentLineString, 'Node' );
+CellPutS( pState, vCommentCube, pTask, vCurrentCommentLineString, 'State' );
+CellPutS( pComment, vCommentCube, pTask, vCurrentCommentLineString, 'Comment' );
+CellPutS( vNow, vCommentCube, pTask, vCurrentCommentLineString, 'DateTime' );
+CellPutS( vUser, vCommentCube, pTask, vCurrentCommentLineString, 'User' );
+
+#endregion
+#region Epilog
+vNextCommentLine = vCurrentCommentLine + 1;
+vNextCommentLineString = NumberToString( vNextCommentLine );
+
+IF ( DimensionElementExists( '}Plans_Comment_Lines', vNextCommentLineString ) = 0);
+    DimensionElementInsertDirect( '}Plans_Comment_Lines', '', vNextCommentLineString, 'N' );
+ENDIF;
+CellPutN( vNextCommentLine, '}Plans_Control', pPlan, 'Comment Index' );
+
+
+#endregion

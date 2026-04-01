@@ -1,0 +1,18 @@
+#region Prolog
+
+vSecurity = CellGetS( '}Plans_Control', pPlan, 'Security' );
+vSecurityMode = CellGetS( '}Plans_Control', pPlan, 'Security Mode' );
+vWorkflowGroupPrefix = CellGetS( '}Plans_Control', pPlan, 'Group Prefix' );
+
+
+IF ( ( vSecurity @= 'Cell' % vSecurity @= 'Element') & vSecurityMode @= 'Client' );
+    vGroupIndex = DIMSIZ( '}Groups' );
+    WHILE ( vGroupIndex > 0 );
+        vGroup = DIMNM( '}Groups', vGroupIndex );
+        IF ( SCAN( vWorkflowGroupPrefix, vGroup ) = 1 );
+            DeleteGroup( vGroup );
+        ENDIF;
+        vGroupIndex = vGroupIndex - 1;
+    END;
+ENDIF;
+#endregion

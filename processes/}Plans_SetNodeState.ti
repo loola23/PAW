@@ -1,0 +1,221 @@
+#region Prolog
+vNow = TIMST (NOW(), '\Y-\m-\d \h:\i:\s' );
+vUser = TM1User();
+
+vPlanStateCube = pPrefix | '_' | pPlan | '_State';
+vPlanTaskDimension = pPrefix | '_' | pPlan | '_Tasks';
+vPlanControlCube = pPrefix;
+
+vApprovalDimension = CellGetS ( vPlanControlCube, pPlan, 'Dimension' );
+vApprovalHierarchy = CellGetS ( vPlanControlCube, pPlan, 'Hierarchy' );
+vApprovalSubset = CellGetS ( vPlanControlCube, pPlan, 'Subset' );
+vOwnership = ATTRN ( vPlanTaskDimension, pTask, 'Ownership' );
+
+vContributorGroup = CellGetS ( vPlanStateCube, pNode, pTask, 'Contributor' );
+vReviewerGroup = CellGetS ( vPlanStateCube, pNode, pTask, 'Reviewer' );
+vCurrentState = CellGetS ( vPlanStateCube, pNode, pTask, 'State' );
+vCurrentOwner = CellGetS ( vPlanStateCube, pNode, pTask, 'Owner' );
+
+IF ( pState @= 'Reset' );
+    vState = '1';
+ELSEIF ( pState @= 'Reject' & vOwnership = 0 );
+    vState = '1';
+ELSEIF ( pState @= 'Reject' & vOwnership = 1 );
+    vState = '2';
+ELSEIF ( pState @= 'Release' );
+    vState = '1';
+ELSEIF ( pState @= 'Take ownership' );
+    vState = '2';
+ELSEIF ( pState @= 'Submit' );
+    vState = '3';
+ELSEIF ( pState @= 'Approve' );
+    vState = '4';
+ELSEIF ( pState @<> '1' & pState @<> '2' & pState @<> '3' & pState @<> '4' );
+    RunProcess( '}Plans_LogError',
+               'pPlan', pPlan,
+               'pTask', pTask,
+               'pMessage', 'Invalid state ' | pState | ' selected for node ' | pNode,
+               'pError', 'Error' );
+    ProcessError;
+ENDIF;
+
+
+# List of node states
+#
+# 1 - Available
+# 2 - Owned 
+# 3 - Pending approval 
+# 4 - Completed 
+#
+# Validate changes between states when ownership is enabled (vOwnership = 1)
+#
+#   Available to Owned              -> User in contributor group takes ownership of node
+#   Owned to Available              -> Current owner releases ownership of the node
+#   Owned to Pending approval       -> Current owner submits node and there is an approver
+#   Owned to Complete               -> Current owner submits node and there is NO approver
+#   Pending approval to Complete    -> User in the reviewer groups approves the node
+#   Pending approval to Owned       -> User in the reviewer group rejects and the node is return to the last owner
+#   Completed to Pending approval   -> Revert approval
+#   Any state to Available          -> Node has been reset
+#
+# Validate changes between states when ownership is NOT enabled (vOwnership = 0)
+#
+#   Available to Pending approval    -> User in contributor group submits the node  and there is an approver
+#   Available to Complete            -> User in contributor group submits the node and there is NO approver
+#   Pending approval to Complete     -> User in the reviewer group approves the node
+#   Pending approval to Available    -> User in the reviewer group rejects the node and the node becomes available
+#   Completed to Pending approval    -> Revert approval
+#   Any state to Available           -> Node has been reset
+
+
+
+# # These checks need to be implemented in PAW.  This TI code should commented out or removed when used with PAW plans
+# IF ( ( vCurrentState @= '1' & vState @= '2' ) % ( vCurrentState @= '2' & ( vState @= '1' % vState @= '3' ) ) );
+#     IF ( CellGetS ( '}ClientGroups', vUser, vContributorGroup ) @<> vContributorGroup );
+#         RunProcess( '}Plans_LogError',
+#                    'pPlan', pPlan,
+#                    'pTask', pTask,
+#                    'pMessage', 'User ' | vUser | ' is not in contributor group ' | vContributorGroup,
+#                    'pError', 'Error' );
+#         ProcessError;
+#     ENDIF;
+# ENDIF;
+
+# IF ( vReviewerGroup @= '' );
+#     # No reviewer group assigned to node.  In this case all actions require the user to be in the contributor group
+#     IF ( CellGetS ( '}ClientGroups', vUser, vContributorGroup ) @<> vContributorGroup );
+#         RunProcess( '}Plans_LogError',
+#                    'pPlan', pPlan,
+#                    'pTask', pTask,
+#                    'pMessage', 'User ' | vUser | ' is not in contributor group ' | vContributorGroup,
+#                    'pError', 'Error' );
+#         ProcessError;
+#     ENDIF;
+# ELSE;
+#     # If a reviewer group is assigned then we must check if the user is in the reviewer group to Approve or Reject (change from state 3 to any other state)
+#     # This check will need to be modified if we support a recall feature that allows a contributor to change the state from 3 to 2 or 1
+#     IF ( vCurrentState @= '3' );
+#         IF ( CellGetS ( '}ClientGroups', vUser, vReviewerGroup ) @<> vReviewerGroup );
+#             RunProcess( '}Plans_LogError',
+#                        'pPlan', pPlan,
+#                        'pTask', pTask,
+#                        'pMessage', 'User ' | vUser | ' is not in reviewer group ' | vReviewerGroup,
+#                        'pError', 'Error' );
+#             ProcessError;
+#         ENDIF;
+#     ENDIF;
+# ENDIF;
+
+
+# These checks need to be implemented in PAW.
+# Validation when ownership is enabled ( vOwnership = 1 )
+IF ( vOwnership = 1 );
+    IF ( vCurrentState @= '1' & vState @<> '2' );
+        # Available to Owned
+        RunProcess( '}Plans_LogError',
+                   'pPlan', pPlan,
+                   'pTask', pTask,
+                   'pMessage', 'Must take ownership of node first' ,
+                   'pError', 'Error' );
+        ProcessError;
+    ELSEIF ( vCurrentState @<> '2' & ( vState @= '3' % vState @='4' ) );
+        # Owned to Available, Pending, Complete
+        RunProcess( '}Plans_LogError',
+                   'pPlan', pPlan,
+                   'pTask', pTask,
+                   'pMessage', 'Node must be owned before being approved or completed' ,
+                   'pError', 'Error' );
+        ProcessError;
+    ENDIF;
+ELSEIF ( vOwnership = 0 );
+    IF ( vState @= '2' );
+        # Available to Pending, Completed
+        RunProcess( '}Plans_LogError',
+                   'pPlan', pPlan,
+                   'pTask', pTask,
+                   'pMessage', 'Ownership not enabled on task' ,
+                   'pError', 'Error' );
+        ProcessError;
+    ENDIF;
+    IF ( vCurrentState @= '1' & vState @=' 4' & vReviewerGroup @<> '' );
+        RunProcess( '}Plans_LogError',
+                   'pPlan', pPlan,
+                   'pTask', pTask,
+                   'pMessage', 'Node must be submitted before it can be approved' ,
+                   'pError', 'Error' );
+        ProcessError;
+    ENDIF;
+ENDIF;
+
+
+
+vElementChildCount = ElementComponentCount ( vApprovalDimension, vApprovalHierarchy, pNode );
+#  Updated the node where the state is changing 
+CellPutS ( vState, vPlanStateCube, pNode, pTask, 'State' );  
+IF ( vState @= '2' );
+    CellPutS ( vUser, vPlanStateCube, pNode, pTask, 'Owner' );  
+ELSEIF ( vState @= '1' );
+    CellPutS ( '', vPlanStateCube, pNode, pTask, 'Owner' );  
+ENDIF;
+CellPutS ( vNow, vPlanStateCube, pNode, pTask, 'Last Update' );  
+
+vActionMessage = '';
+IF ( vCurrentState @= '1' & vState @= '2' );
+    vActionMessage = 'User ' | vUser | ' took ownership';
+ELSEIF ( vCurrentState @= '2' & vState @= '2' );
+    vActionMessage = 'User ' | vUser | ' took ownership from ' | vCurrentOwner;
+ELSEIF ( vCurrentState @= '2' & vState @= '1' );
+    vActionMessage = 'User ' | vUser | ' released ownership';
+ELSEIF ( vCurrentState @= '1' & vState @= '3' );
+    vActionMessage = 'User ' | vUser | ' submitted node for approval'; 
+ELSEIF ( vCurrentState @= '1' & vState @= '4' );
+    vActionMessage = 'User ' | vUser | ' completed node'; 
+ELSEIF ( vCurrentState @= '2' & vState @= '3' );
+    vActionMessage = 'User ' | vUser | ' submitted node for approval'; 
+ELSEIF ( vCurrentState @= '2' & vState @= '4' );
+    vActionMessage = 'User ' | vUser | ' completed node'; 
+ELSEIF ( vCurrentState @= '3' & vState @= '4' );
+    vActionMessage = 'User ' | vUser | ' approved node'; 
+ELSEIF ( vCurrentState @= '3' & vState @= '1' );
+    vActionMessage = 'User ' | vUser | ' rejected node'; 
+    ELSEIF ( vCurrentState @= '3' & vState @= '1' );
+    vActionMessage = 'User ' | vUser | ' returned node to ' | vCurrentOwner; 
+ELSEIF ( vCurrentState @= '4' & vState @= '1' );
+    vActionMessage = 'User ' | vUser | ' reset node'; 
+ENDIF;
+
+#  Updated the descendants of the node where the state is changing 
+IF ( vElementChildCount > 0);
+    vElementIndex = 1;        
+    vDimensionElement = ElementName ( vApprovalDimension, vApprovalHierarchy, vElementIndex );
+    WHILE ( vDimensionElement @<> '' );
+        IF ( ElementIsAncestor ( vApprovalDimension, vApprovalHierarchy, pNode, vDimensionElement )  = 1);
+            CellPutS ( vState, vPlanStateCube, vDimensionElement, pTask, 'State' );  
+            # When moving a node to state 2 (Owned) the owner must be set.  When moving back to state 1 (Available) the owner shoudl be cleared. 
+            IF ( vState @= '1' );
+                CellPutS ( '', vPlanStateCube, vDimensionElement, pTask, 'Owner' );  
+            ELSEIF ( vState @= '2' );
+                CellPutS ( vUser, vPlanStateCube, vDimensionElement, pTask, 'Owner' );  
+            ENDIF;
+            CellPutS ( vActionMessage, vPlanStateCube, vDimensionElement, pTask, 'Last action' );  
+            CellPutS ( vNow, vPlanStateCube, vDimensionElement, pTask, 'Last Update' );  
+        ENDIF;
+        vElementIndex = vElementIndex + 1;       
+        vDimensionElement = ElementName( vApprovalDimension, vApprovalHierarchy, vElementIndex );
+    END;
+ENDIF;
+
+
+#  Update the ancestors of the node where the state is changing
+vElementParentCount = ElementParentCount ( vApprovalDimension, vApprovalHierarchy, pNode );
+IF ( vElementParentCount = 1);
+    vParentNode = ElementParent( vApprovalDimension, vApprovalHierarchy, pNode, 1 );
+    ExecuteProcess( '}Plans_SetNodeParentState',
+                   'pPlan', pPlan,
+                   'pTask', pTask,
+                   'pNode', vParentNode,
+                   'pState', vState,
+                   'pPrefix', pPrefix );
+ENDIF;
+
+#endregion

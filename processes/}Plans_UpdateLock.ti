@@ -1,0 +1,62 @@
+#region Prolog
+vPlanStateCubeName = '}Plans_' | pPlan | '_State';
+vPlanControlCube = '}Plans_Control';
+vPlanCubesCube = '}Plans_Cubes';
+vApprovalDimension = CellGetS( vPlanControlCube, pPlan, 'Dimension' );
+vApprovalHierarchy = CellGetS( vPlanControlCube, pPlan, 'Hierarchy' );
+vControlDimension = CellGetS( vPlanControlCube, pPlan, 'Control Dimension' );
+vControlHierarchy = CellGetS( vPlanControlCube, pPlan, 'Control Hierarchy' );
+vControlMember = CellGetS( vPlanControlCube, pPlan, 'Control Member' );
+
+vValidControl = 0;
+IF ( DimensionExists ( vControlDimension ) = 1);
+    IF ( HierarchyExists ( vControlDimension, vControlHierarchy ) = 1);
+        IF ( HierarchyElementExists ( vControlDimension, vControlHierarchy, vControlMember ) = 1);
+            vValidControl = 1;
+        ENDIF;
+    ENDIF;
+ENDIF;
+
+vElementIndex = 1;
+vElement = DIMNM ( vApprovalDimension, vElementIndex );
+WHILE ( vElement @<> '' );
+    vLock = CellGetS ( vPlanStateCubeName, vElement, pTask, 'Lock' );
+
+    vCubeIndex = 1;
+    vCube = DIMNM ( '}Cubes', vCubeIndex );
+    WHILE ( vCube @<> '');
+        IF ( CELLGETN ( vPlanCubesCube, vCube, pPlan ) = 1);
+            # Set order of parameter values for the SecurityOverlayGlobalLockCell TI function to match the dimension order in the cube
+            vOverlayMap = '';
+            vCubeDimOrderIndex = 1;
+            vCubeDimOrder = TABDIM(vCube, vCubeDimOrderIndex );
+            WHILE ( vCubeDimOrder @<> '' );
+                IF ( vCubeDimOrder @= vApprovalDimension );
+                    IF ( vOverlayMap @<> '' );
+                        vOverlayMap = vOverlayMap | ' | ';
+                    ENDIF;
+                    vOverlayMap = vOverlayMap | vElement;
+                ELSEIF ( vCubeDimOrder @= vControlDimension & vValidControl = 1 );
+                    IF ( vOverlayMap @<> '' );
+                        vOverlayMap = vOverlayMap | ' | ';
+                    ENDIF;
+                    vOverlayMap = vOverlayMap | vControlMember;
+                ENDIF;
+                vCubeDimOrderIndex = vCubeDimOrderIndex + 1;
+                vCubeDimOrder = TABDIM(vCube, vCubeDimOrderIndex );
+            END;
+            SecurityOverlayGlobalLockNode ( StringToNumber( vLock ), vCube, vOverlayMap ); 
+            
+            ENDIF;
+        vCubeIndex = vCubeIndex + 1;
+        vCube = DIMNM( '}Cubes', vCubeIndex );
+    END;
+
+    vElementIndex = vElementIndex + 1;
+    vElement = DIMNM ( vApprovalDimension, vElementIndex );
+END;
+
+
+
+
+#endregion
