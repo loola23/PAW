@@ -1,0 +1,30 @@
+{
+	"@type":"MDXView",
+	"Name":"zspr_test",
+	"MDX@Code.link":"zspr_test.mdx",
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[actvsbud].[actvsbud]" : "Caption"
+		},
+		"ContextSets" : 
+		{
+			"[account2].[account2]" : 
+			{
+				"Expression" : "{[account2].[account2].MEMBERS}"
+			},
+			"[actvsbud].[actvsbud]" : 
+			{
+				"Expression" : "{[actvsbud].[actvsbud].MEMBERS}"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[account2].[account2]" : false,
+			"[actvsbud].[actvsbud]" : false,
+			"[month].[month]" : false,
+			"[region].[region]" : false
+		}
+	}
+}

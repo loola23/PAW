@@ -1,0 +1,1 @@
+SELECT {DRILLDOWNMEMBER({[month].[month].[Jan]}, {[month].[month].[Jan]})} ON 0, {TM1FILTERBYLEVEL(TM1SUBSETALL([region].[region]) , 0)} ON 1 FROM [PNLCube] WHERE ([actvsbud].[actvsbud].[Actual], [account2].[account2].[Earnings Before Taxes])

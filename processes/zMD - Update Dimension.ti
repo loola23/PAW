@@ -1,0 +1,487 @@
+#region Prolog
+
+##########################################################
+#Process Purpose : Update dimension based on a dimension file
+#Creation Date: 07/04/2025
+#Creator : XDO (INTIS)
+##########################################################
+
+# Variables
+sProcess = GetProcessName();
+sUser = TM1User();
+cTimeStamp = TIMST(NOW, '\Y\m\d \h\i\s');
+nboo_Log = 0;
+sDim_Attrib = '}ElementAttributes_' | pDIM;
+
+# sub Process
+cPro_Email = 'zEMAIL';
+cPro_CheckSeparator = 'zUSER - Check List Separator';
+cPro_CheckDim = 'zMD - Check Dimension Before Update';
+cPro_Create_Hierarchy = 'zMD - Create Hierarchy from Attribute2';
+cPro_SortDim = 'zMD - Sort Dimension';
+cPro_ClearView = 'zDATA - Clear from View';
+
+
+# GET From CUBE Z_PARAM_MD
+sMD_Hier_Flag = CellGetS('Z_PARAM_MD', pDIM, 'MD Hier Flag', 'VALUE_STR');
+sDimension_File = CellGetS('Z_PARAM_MD', pDIM, 'DIM File', 'VALUE_STR');
+sDimension_Sort = CellGetS('Z_PARAM_MD', pDIM, 'DIM Comp Sort', 'VALUE_STR');
+sConso_Entry = CellGetS('Z_PARAM_MD', pDIM,  'DIM Flag Conso Entry', 'VALUE_STR');
+sConso_Caption_file = CellGetS('Z_PARAM_MD', pDIM, 'Use Caption File for // hierarchies', 'VALUE_STR');
+
+
+# GET From CUBE Z_PARAM
+cInstanceName = CellGetS('Z_PARAM', 'INSTANCE', 'VALUE_STR');
+cPath_MD = CellGetS('Z_PARAM', 'PATH_MD', 'VALUE_STR');
+cPath_MD_Logs = cPath_MD | '\Logs';
+cFile_MD = cPath_MD | '\' | cInstanceName | '\'  | sDimension_File;
+cFile_MD_DONE = cPath_MD | '\' | cInstanceName | '\DONE\'  | sDimension_File;
+cFile_Log = cPath_MD_Logs | '\' | pDIM | '_' | cTimeStamp | '.log';
+
+
+# -- Exit if source file does not exist.
+If (FileExists(cFile_MD) = 0);
+    # email
+    sSubject = 'TM1 - Process Result - ' | sProcess;
+    sMessage = 'MD Update cancelled: the selected file cannot be found.';
+    ExecuteProcess(cPro_Email, 'pUser', sUser, 'pMail_Subject', sSubject, 'pMail_Mess', sMessage, 'pMail_Attach', '');
+    # exit with error
+    ProcessError;
+EndIf;
+
+# CHECK ELEMENTS & ATTRIBUTES ON NEW VERSION BEFORE UPDATE
+#-----------------------------------------------------------------------------------------------------
+If (pForce = 0 & DimensionExists(pDIM) = 1);
+
+    #STOP THE UPDATE IF ANY NC FLAG  ( type before update  : leaf (N)  type afeter update :Conso (C) )
+    #--------------------------------------------------------------------------------------------------------------------------------
+    # -- flag elements existing in both current and new dimension definition  ( NN , NC , CN) (will remain non flagged the deleted ones)
+    ExecuteProcess(cPro_CheckDim, 'pDIM', pDIM);
+    # -- Build MDX subset to get elements changing type from N to C (flagged NC)
+    sMDX = 
+		'{FILTER( 
+			{TM1FILTERBYLEVEL( {TM1SUBSETALL( [' | pDIM | '] )}, 0)}, 
+			[' | pDIM | '].[zFlag Upd] =  "NC"
+			)
+		}';
+    # -- create first an empty subset  to avoid issue of empty subset with SubsetCreateByMDX
+    If (SubsetExists(pDIM,  'zLeafToConso_Elts') = 0);
+        SubsetCreate(pDIM,  'zLeafToConso_Elts');
+    EndIf;
+    #Set MDX def on Subset and convert to static for a better performance
+    SubsetMDXSet(pDIM,  'zLeafToConso_Elts', sMDX);
+    SubsetMDXSet(pDIM,  'zLeafToConso_Elts', '');
+    # -- Check the subsetsize to see if any NC flag  and stop the update if size is up than 0
+    nSub_LeafToConso_Elts_Size = SubsetGetSize(pDIM, 'zLeafToConso_Elts');
+    If (nSub_LeafToConso_Elts_Size <> 0);
+        nboo_Log = 1;
+        # -- write a log for administrator with all elements impacted by this change of Element Type
+        nSub_Idx = 1;
+        While (nSub_Idx <= nSub_LeafToConso_Elts_Size);
+            # -- get subset element
+            sSub_Elt = SubsetGetElementName(pDIM,  'zLeafToConso_Elts', nSub_Idx);
+            # -- write the log: element change type
+            ASCIIOutput(cFile_Log, 'N ELEMENT BECOMING C', sSub_Elt);
+            nSub_Idx = nSub_Idx + 1;
+        End;
+        # -- stop processing
+        ProcessBreak;
+    EndIf;
+
+    # MOVE DELETED ELEMENT ( non flagged element ) to consolidation OLD_MEMEBERS 
+    #                             Only on dimension with default hierarchy
+    #------------------------------------------------------------------------------------------------------------------
+
+    If (UPPER(sMD_Hier_Flag) @= 'X');
+        # -- Build MDX subset to get deleted N elements -- based on above populated flag
+        sMDX = 
+			'{FILTER( 
+				{TM1FILTERBYLEVEL( {TM1SUBSETALL( [' | pDIM | '] )}, 0)}, 
+				[' | pDIM | '].[zFlag Upd] = ""
+				)
+			}';
+        # -- create first an empty subset  to avoid issue of empty subset with SubsetCreateByMDX
+        If (SubsetExists(pDIM,  'zMissing_Elts') = 0);
+            SubsetCreate(pDIM,  'zMissing_Elts');
+        EndIf;
+        #Set MDX def on Subset and convert to static for a better performance
+        SubsetMDXSet(pDIM,  'zMissing_Elts', sMDX);
+        SubsetMDXSet(pDIM,  'zMissing_Elts', '');
+        # -- Check the subsetsize to see if any "" flag  and move elment under OLD conso if size is up than 0
+        nSub_Missing_Elts_Size = SubsetGetSize(pDIM,  'zMissing_Elts');
+        If (nSub_Missing_Elts_Size <> 0);
+            #Create Old conso
+            If (DimensionElementExists(pDIM,  'OLD_MEMBERS') = 0);
+                DimensionElementInsert(pDIM, '',  'OLD_MEMBERS', 'C');
+            EndIf;
+            # -- move N elements missing to dedicated conso (OLD)
+            nSub_Idx = 1;
+            While (nSub_Idx <= nSub_Missing_Elts_Size);
+                # get subset element
+                sSub_Elt = SubsetGetElementName(pDIM,  'zMissing_Elts', nSub_Idx);
+                If (UPPER(sMD_Hier_Flag) @<> 'X');
+                    #get Parent
+                    sParent = ElementParent(pDIM, pDIM, sSub_Elt,1);
+                    #supress element from parent
+                    if(sParent@<>'');
+                        DimensionElementComponentDelete(pDIM, sParent,sSub_Elt);
+                    endif;
+                endif;
+                #Add Element to Old conso
+                DimensionElementComponentAdd(pDIM,  'OLD_MEMBERS', sSub_Elt, 1);
+                nSub_Idx = nSub_Idx + 1;
+            End;
+        EndIf;
+    endif;
+endif;
+
+# CREATE DIMENSION IF NOT EXISTING
+#-------------------------------------------------------
+If (DimensionExists(pDIM) = 0);
+    DimensionCreate(pDIM);
+EndIf;
+
+# CLEAN ATTRIBUTES PREPARATION
+#----------------------------------------------------
+If (DimensionExists(sDim_Attrib) = 1);
+    #Create subsets for clearing
+    If (SubsetExists(sDim_Attrib,  'zClear') = 1);
+        SubsetDeleteAllElements(sDim_Attrib,  'zClear');
+    Else;
+        SubsetCreate(sDim_Attrib,  'zClear');
+    EndIf;
+endif;
+
+# CLEAR DIMENSION CONSO ELEMENTS only for  dims with Hierarchy
+#---------------------------------------------------------------------------------------------
+If (UPPER(sMD_Hier_Flag) @= 'X');
+    # -- build MDX subset to retrieve all conso element except conso OLD_MEMBERS
+    sMDX = 'EXCEPT(
+			{TM1SUBSETALL( [' | pDIM | '] )}, 
+			{TM1FILTERBYLEVEL( {TM1SUBSETALL( [' | pDIM | '] )}, 0), [' | pDIM | '].[OLD_MEMBERS]}
+			)';
+    # -- create first an empty subset  to avoid issue of empty subset with SubsetCreateByMDX
+    If (SubsetExists(pDIM,  'zClean_Elts') = 0);
+        SubsetCreate(pDIM,  'zClean_Elts');
+    EndIf;
+    #Set MDX def on Subset and convert to static for a better performance
+    SubsetMDXSet(pDIM,  'zClean_Elts', sMDX);
+    SubsetMDXSet(pDIM,  'zClean_Elts', '');
+    # -- Delete 
+    DimensionDeleteElements(pDIM,  'zClean_Elts');
+endif;
+
+# DEFINE DATA SOURCE
+#--------------------------------
+DatasourceType = 'CHARACTERDELIMITED';
+DatasourceASCIIHeaderRecords = 0;
+DatasourceASCIIQuoteCharacter = '';
+# if User = _ChoresUser fixe DatasourceASCIIDelimiter at ';'
+if(sUser @=  '_ChoresUser');
+    DatasourceASCIIDelimiter = ';';
+else;
+    # Force the user to Admin if a Chore is running the process.
+    cDim_Clients = '}Clients';
+    If (DIMIX(cDim_Clients, sUser) = 0);
+        sUser = 'admin';
+    EndIf;
+    # -- check the List Separator used in the CSV
+    ExecuteProcess(cPro_CheckSeparator, 'pFile_Path', cFile_MD);
+    # -- get the List Separator
+    sListSeparator = CellGetS( 'Z_PARAM_USER', sUser,  'USR_SEP_LIST',  'VALUE_STR');
+    DatasourceASCIIDelimiter = sListSeparator;
+endif;
+DatasourceNameForServer = cFile_MD;
+DatasourceNameForClient = cFile_MD;
+
+# Init row counters
+nMeta_Cnt = 0;
+nData_Cnt = 0;
+#init string
+sAttribs = '';
+#endregion
+#region Metadata
+nMeta_Cnt = nMeta_Cnt + 1;
+
+If (nMeta_Cnt = 1);
+    # ADD NEW ATTRIBUTES  according to header row
+    #------------------------------------------------------------------
+    nIdx = 1;
+    While (nIdx <= 20);
+        sCol = Expand('%vCOL' | NumberToString(nIdx) | '%');
+        If (sCol @<> '');
+            # get attribute name
+            sAttrib_Name = DELET(sCol, 1, 1);
+            # get attribute type
+            sAttrib_Type = SUBST(sCol, 1, 1);
+            sAttrib_Type2 =  SUBST(sCol, 1, 3);
+            # update the attributes string that will be used in Data section to retreive Col position by attribute : ex: 1_aSiglum;2_sLong Description;3_nAttribName 3;...
+            sAttribs = sAttribs | NumberToString(nIdx) | '_' | sAttrib_Type | sAttrib_Name | ';';
+            # insert attrib if not yet existing
+            If (DimensionElementExists( '}ElementAttributes_' | pDIM, sAttrib_Name) = 0);
+                ElementAttrInsert(pDIM, pDIM, '', sAttrib_Name, sAttrib_Type);
+            else;
+                # build a Atttributes subset that will be used to clear all existing attribute come from the dimension file
+                # only for atrib Caption et Hierarchy
+                if(sAttrib_Type @='a' % sAttrib_Type2 @='sH_' );
+                    SubsetElementInsert(sDim_Attrib,  'zClear', sAttrib_Name, 1);
+                endif;
+
+            EndIf;
+        EndIf;
+        nIdx = nIdx + 1;
+    End;
+
+    # Clear existing attributes
+    If (SubsetGetSize(sDim_Attrib,  'zClear') > 0);
+        sCube_Attrib = '}ElementAttributes_' | pDIM;
+        ExecuteProcess(cPro_ClearView, 'pCube', sCube_Attrib, 'pView',  'zClear', 'pSkip_Calcs', 0, 'pSkip_Zeros', 1, 'pSkip_Rules', 1, 'pDim1', sDim_Attrib, 'pSub1',  'zClear');
+    EndIf;
+else;
+    # BUILD DIMENSION STRUCTURE 
+    #-----------------------------------------------
+    # insert elements
+    If (DimensionElementExists(pDIM, vCHILD) = 0);
+        DimensionElementInsert(pDIM, '', vCHILD, vTYPE);
+    EndIf;
+    If (vPARENT @<> '');
+        If (DimensionElementExists(pDIM, vPARENT) = 0);
+            DimensionElementInsertDirect(pDIM, '', vPARENT, 'C');
+        EndIf;
+        If (sConso_Entry @= '1');
+            # Add Hash element on each conso
+            sConso_Hash = vPARENT | '#';
+            If (DimensionElementExists(pDIM, sConso_Hash) = 0);
+                DimensionElementComponentAdd(pDIM, vPARENT, sConso_Hash, 1);
+            EndIf;
+        EndIf;
+        IF(SCAN('REST_H', vCHILD) =0);
+            DimensionElementComponentAdd(pDIM, vPARENT, vCHILD, 1);
+        endif;
+    EndIf;
+
+endif;
+#endregion
+#region Data
+#SKIP HEADER ROW
+#----------------------------
+nData_Cnt = nData_Cnt + 1;
+If (nData_Cnt = 1);
+    ItemSkip;
+EndIf;
+
+# FINALISE DIMENSION: 
+#----------------------------------
+
+# WRITE ATTRIBUTES VALUES : based on Attrib string build in metadate (ex: 1_aSiglum;2_sLong Description;3_nAttribName 3;...)
+#-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+sAttribs_Remain = sAttribs;
+nAttrib_Sep = SCAN(';', sAttribs_Remain);
+While (nAttrib_Sep <> 0);
+
+    sAttrib_Info = SUBST(sAttribs_Remain, 1, nAttrib_Sep - 1);
+    nAttrib_Info_Sep = SCAN('_', sAttrib_Info);
+    sAttrib_Col = SUBST(sAttrib_Info, 1, nAttrib_Info_Sep - 1);
+    sAttrib_Type = SUBST(sAttrib_Info, nAttrib_Info_Sep + 1, 1);
+    sAttrib_Name = DELET(sAttrib_Info, 1, nAttrib_Info_Sep + 1);
+    sAttrib_Value = Expand('%vCOL' | sAttrib_Col | '%');
+
+    # avoid duplicated values for Aliases : check if alias value already exist in dimension
+    If (UPPER(sAttrib_Type) @= 'A' & DimensionElementExists(pDIM, sAttrib_Value) = 1);
+        # ensure that duplicated is not due to another alias on the same element 
+        If (DIMIX(pDIM, sAttrib_Value) <> DIMIX(pDIM, vCHILD));
+            ASCIIoutput('D:\tm1data\zDC\files\zSYS\Logs\attribute_' | cInstanceName |'.log', sAttrib_Value,numbertostring(DIMIX(pDIM, sAttrib_Value)) ,vCHILD, numbertostring(DIMIX(pDIM, vCHILD)));
+            # update attribute value to: Attrib value [Elt Code] 
+            #SPR-11/08/2024 Changes applied only for Financial Product (INC006801703) to change from [ to (
+            if(pDim @= 'FINANCIAL_PRODUCT');
+                sAttrib_Value = sAttrib_Value | ' (' | vCHILD | ')';
+            else;
+                sAttrib_Value = sAttrib_Value | '[' | vCHILD | ']';
+            EndIf;
+        EndIf;
+    endif;
+
+    if(CellIsUpdateable('}ElementAttributes_'| pDIM, vCHILD, sAttrib_Name)=1);
+        AttrPutS(sAttrib_Value, pDIM, vCHILD, sAttrib_Name);
+    endif;
+
+    sAttribs_Remain = DELET(sAttribs_Remain, 1, nAttrib_Sep);
+    nAttrib_Sep = SCAN(';', sAttribs_Remain);
+
+end;
+
+# ADD CONSO ENTRIES CAPTION  IF REQUIRED
+#-----------------------------------------------------------------
+If (sConso_Entry @= '1' & vPARENT @<> '');
+    # Write attrib for Hash element on each conso
+    sConso_Hash = vPARENT | '#';
+    # -- get parent caption and add # at the end
+    sCaption_Hash = ATTRS(pDIM, vPARENT,  'CAPTION') | ' #';
+    AttrPutS(sCaption_Hash, pDIM, sConso_Hash,  'CAPTION');
+EndIf;
+#endregion
+#region Epilog
+        If (nboo_Log = 1);
+
+            # SEND EMAIL WITH LOG ATTACHED
+            #---------------------------------------------------
+            sSubject = 'TM1 - Process Result - ' | sProcess;
+            sMessage = 'MD ' | pDIM | '  failed to update without errors: Please check the attached log.';
+            ExecuteProcess(cPro_Email, 'pUser', sUser, 'pMail_Subject', sSubject, 'pMail_Mess', sMessage, 'pMail_Attach', cFile_Log);
+
+        Else;
+
+            # SORT DIMENSION ELEMENTS 
+            #-------------------------------------------
+            ExecuteProcess(cPro_SortDim, 'pDIM', pDIM, 'pCompSortType', sDimension_Sort, 'pCompSortSense', 'Ascending', 'pEltSortType', 'ByHierarchy', 'pEltSortSense', 'Ascending');
+
+            # REBUILD DIMENSION HIERARCHIES BY ATTRIBUTES 
+            #----------------------------------------------------------------------------
+            If (DimensionExists( '}ElementAttributes_' | pDIM) = 1);
+                # get nb of attributes
+                nAttribs_Count = ElementCount( '}ElementAttributes_' | pDIM, '');
+                nAttrib_Idx = 1;
+                # loop on attributes
+                While (nAttrib_Idx <= nAttribs_Count);
+                    sAttrib_Name = ElementName( '}ElementAttributes_' | pDIM, '', nAttrib_Idx);
+                    #if Attribute is dedicated to manage Hierarchy  (prefixed by H_) :   create or rebuild the hierarchy 
+                    If (UPPER(SUBST(sAttrib_Name, 1, 2)) @= 'H_');
+                        ExecuteProcess(cPro_Create_Hierarchy, 'pDIM', pDIM, 'pAttrib', sAttrib_Name, 'pAdd_NA_Conso', 0);
+                        if(sConso_Caption_file @= 'YES');
+                            ExecuteProcess('zMD - Feed Hierarchy Caption', 'pDIM', pDIM, 'pHierarchyName', SUBST( sAttrib_Name, 3,100));
+                        endif;
+                    endif;
+                    nAttrib_Idx = nAttrib_Idx + 1;
+                End;
+            EndIf;
+
+        endif;
+
+        # SEND MAIL IN CASE OF ERROR ( that means no data in the source file no line or only header)
+        #------------------------------------------------------------------------------------------------------------------------
+        If (nData_Cnt = 1 % nData_Cnt = 0);
+            sSubject = 'TM1 - Process Result - ' | sProcess;
+            sMessage = 'MD ' | pDIM | '  failed to update as there were no records in the Source File.';
+            ExecuteProcess(cPro_Email, 'pUser', sUser, 'pMail_Subject', sSubject, 'pMail_Mess', sMessage, 'pMail_Attach', '');
+            ProcessError();
+        Endif;
+
+        #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        # THE FOLLOWING PART MANAGE OTHER ACTION APPLIED ONLY ON INSTANCES OTHER THAN zDC and REGARDING ONLY SOME DIMENSIONS
+        #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        #AI_CORP
+        #--------------
+        if (cInstanceName @= 'AI_CORP');
+
+            #FINANCIAL _PRODUCT_SERIES
+            IF(pDim@='Financial_Product_Series');
+                # ExecuteProcess( 'EBIT FTCX - Update FTCX Hierarchy' );
+            endif;
+
+        endif;
+
+        #APC
+        #------
+        if (cInstanceName @= 'APC');
+
+            #CCG or CONTRIBUTOR_CORP
+            if(pDim@='CCG' % pDIM@='CONTRIBUTOR_CORP' );
+                ExecuteProcess('zMD_UPDATE_CCG_DIMENSION_ATTRIBUTE' );
+            endif;
+
+            #COST_CENTRE
+            if (pDIM @='COST_CENTRE'); 
+                ExecuteProcess('zMD_UPDATE_COST_CENTRE_DIMENSION_CCG_HIERARCHY' , 'P_N_DEBUG', 0 );
+                ExecuteProcess( 'Z_CREATE_CCG_LIST_UNDER_COST_CENTRE_HIERARCHY' );
+                ExecuteProcess( 'zMD_UPDATE_COST_CENTRE_DIMENSION_TECH_COE_HIERARCHY');
+                ExecuteProcess('zMD_UPDATE_COST_CENTRE_DIMENSION_Z_FLAG_HRM_ATTRIBUTE' , 'P_N_DEBUG', 0 );
+                ExecuteProcess('zMD_UPDATE_DIMENSION_ADD_TECH_ELEMENT' , 'P_S_DIM', pDIM );
+            endif;
+
+        endif;
+
+        #CBN_RES
+        #--------------
+        if (cInstanceName @= 'CBN_RES');
+
+            #ND_ITEMS
+            if(pDIM@='ND_ITEMS' );
+                ExecuteProcess('zMD_UPDATE_ND_ITEMS_PLANNING_DIMENSION_ATTRIBUTE' );
+            endif;
+
+            #COMPANY
+            IF(pDIM@='COMPANY' );
+                ExecuteProcess('zMD_UPDATE_COMPANY_DIMENSION_CAPTION' );
+                ExecuteProcess('zMD_UPDATE_COMPANY_DIMENSION_COMPANY_REPORT_HIERARCHY', 'P_N_DEBUG', 0 );
+            endif;
+
+            #COST_CENTRE
+            if(pDim@='COST_CENTRE');
+                ExecuteProcess( 'zMD_UPDATE_COST_CENTRE_DIMENSION_CCG_HIERARCHY', 'P_N_DEBUG', 0);
+                ExecuteProcess( 'zMD_UPDATE_COST_CENTRE_DIMENSION_Z_FLAG_HRM_ATTRIBUTE', 'P_N_DEBUG', 0);
+                ExecuteProcess( 'Z_UPLOAD_SUBSETS_CCG_BY_FUNCTION_MAIN');
+                ### Update CAPTION_CONSO alias 
+                ExecuteProcess( 'zMD_UPDATE_COST_CENTRE_DIMENSION_CAPTION_CONSO_ATTRIBUTE', 'P_S_Hierarchy', 'COE', 'P_N_DEBUG', 0);
+                ExecuteProcess( 'zMD_UPDATE_COST_CENTRE_DIMENSION_CAPTION_CONSO_ATTRIBUTE', 'P_S_Hierarchy', 'HRM', 'P_N_DEBUG', 0);
+                ExecuteProcess('zMD_UPDATE_DIMENSION_ADD_TECH_ELEMENT' , 'P_S_DIM', pDIM );
+            ENDIF;
+
+            #IIF_RECEIVER
+            if(pDim@='COST_CENTRE');
+                ExecuteProcess( 'DIM_UPDATE_IIF_RECEIVER_COST_CENTRE_LEAVES',  'P_N_CLEAN', 1, 'P_N_DEBUG', 0);
+                ExecuteProcess( 'zMD_UPDATE_IIF_RECEIVER_DIMENSION_COE_IIF_HIERARCHIES', 'P_S_PART', 'COST_CENTRE');
+                ExecuteProcess( 'zMD_UPDATE_IIF_RECEIVER_DIMENSION_HRM_IIF_HIERARCHIES',  'P_S_PART', 'COST_CENTRE');
+            endif;
+
+        endif;   
+
+        #CPT
+        #------
+        if (cInstanceName @= 'CPT');
+
+            #CPT_CAPEX_BUDGET_OWNER
+            If( pDIM @= 'CPT_CAPEX_BUDGET_OWNER');
+                ExecuteProcess('DIM - CPT_CAPEX_BUDGET_OWNER - Finalize');
+                ExecuteProcess('CPT - Z_CAPEX_ID_OWNER','pVersion','Live','pCapexID','');
+                ExecuteProcess('zSecurity - Assign security CAPEX_BUDGET_OWNER');
+                ExecuteProcess('zSecurity - Assign security CAPEX_ID');
+            Endif; 
+
+            #FINANCIAL_ACTIVITY
+            If( pDIM @= 'FINANCIAL_ACTIVITY');
+                ExecuteProcess('DIM - FINANCIAL_ACTIVITY - Delete non CPT_RELATED');
+            Endif; 
+
+            #ENTITY
+            IF(pDim@='ENTITY');
+                ExecuteProcess( 'DIM-CPT_ENTITY_UPDATE_ELEMENT' );
+            endif;
+
+            #CPN
+            If( pDIM @<> 'CPN');
+                ExecuteProcess( 'Z_MASTERDATA_CAPTION_REFRESH', 'pDimension' , pDIM , 'pVersion' , 'ALL' ) ; 
+            Endif;
+
+            #check on all dimension
+            #If( AttrS('}Dimensions', pDIM, 'Exec_Report_Criteria' ) @= 'X' & AttrS('}Dimensions', pDIM, 'Exec_Report_Top_Level_Elt' ) @<> '' );
+            #	ExecuteProcess( 'CPT - Dimension attribute for consolidated element', 'pDimension', pDIM, 'pTopLevelElt', AttrS('}Dimensions', pDIM, 'Exec_Report_Top_Level_Elt' ) );
+            #Endif; 
+
+        endif;
+
+        #DD
+        #------
+        if (cInstanceName @= 'DD');
+        endif;
+
+        #INVEST
+        #-----------
+        if (cInstanceName @= 'INVEST');
+        endif;
+
+        #PL_CASH
+        #--------------
+        if (cInstanceName @= 'PL_CASH');
+        endif;
+#endregion

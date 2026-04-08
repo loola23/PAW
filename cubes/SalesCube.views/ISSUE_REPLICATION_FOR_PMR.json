@@ -1,0 +1,35 @@
+{
+	"@type":"MDXView",
+	"Name":"ISSUE_REPLICATION_FOR_PMR",
+	"MDX@Code.link":"ISSUE_REPLICATION_FOR_PMR.mdx",
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[account1].[account1]" : "Caption"
+		},
+		"ContextSets" : 
+		{
+			"[actvsbud].[actvsbud]" : 
+			{
+				"Expression" : "{[actvsbud].[actvsbud].[Variance], [actvsbud].[actvsbud].[Actual], [actvsbud].[actvsbud].[Budget]}"
+			},
+			"[month].[month]" : 
+			{
+				"Expression" : "{[month].[month].[Jan],[month].[month].[Feb],[month].[month].[Mar],[month].[month].[Apr],[month].[month].[May],[month].[month].[Jun],[month].[month].[Jul],[month].[month].[Aug],[month].[month].[Sep],[month].[month].[Oct],[month].[month].[Nov],[month].[month].[Dec]}"
+			},
+			"[region].[region]" : 
+			{
+				"Expression" : "{DRILLDOWNMEMBER({[region].[region].[South America]} , {[region].[region].[South America]} , RECURSIVE)}"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[account1].[account1]" : false,
+			"[actvsbud].[actvsbud]" : false,
+			"[model].[model]" : false,
+			"[month].[month]" : false,
+			"[region].[region]" : false
+		}
+	}
+}
