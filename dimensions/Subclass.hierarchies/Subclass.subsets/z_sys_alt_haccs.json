@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_alt_haccs",
+	"Expression":"{ TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( { [Subclass].[ TOT_SVP ]}, ALL, RECURSIVE )}, 0)}"
+}

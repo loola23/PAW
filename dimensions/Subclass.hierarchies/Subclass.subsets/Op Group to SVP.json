@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"Op Group to SVP",
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Tot_Oprg_Grp_ID')"
+		}
+	]
+}

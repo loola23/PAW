@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_temp_mybby",
+	"Expression":"EXCEPT(DISTINCT(EXCEPT(TM1FILTERBYLEVEL(DESCENDANTS([Subclass].[Tot_SVP]) , 0) , TM1FILTERBYLEVEL(DESCENDANTS([Subclass].[Hardware (Type)]) , 0))) , {[Subclass].[SCLS07308676],[Subclass].[SCLS08296326]})"
+}

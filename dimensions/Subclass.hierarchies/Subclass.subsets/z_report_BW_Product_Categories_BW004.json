@@ -1,0 +1,18 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW_Product_Categories_BW004",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('BW Total Major Appliances_P')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP031_P')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP029_P')"
+		}
+	]
+}

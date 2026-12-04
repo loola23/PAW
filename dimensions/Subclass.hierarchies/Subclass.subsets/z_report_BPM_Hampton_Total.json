@@ -1,0 +1,18 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BPM_Hampton_Total",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('BPM025')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('BPM061')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('BPM003')"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"@type":"Hierarchy",
+	"Name":"zTest Scenario_JPDBError2",
+	"Elements":
+	[
+		{
+			"Name":"RRP - BHC SA Base No Actions",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RRP - BHC SA Add-ons Base No Actions",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RRP - BHC SA Add-ons Q2 QST Actions",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

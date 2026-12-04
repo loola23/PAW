@@ -1,0 +1,17 @@
+{
+	"@type":"Subset",
+	"Name":"My BPM Categories",
+	"Alias":"short",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Tot_Oprg_Grp_ID')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('TOT_SVP')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Select')"
+		}
+	]
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_exb_sub",
+	"Expression":"{TM1DRILLDOWNMEMBER( { [ALT50] }, ALL, RECURSIVE )}"
+}

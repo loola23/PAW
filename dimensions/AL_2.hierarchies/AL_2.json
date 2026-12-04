@@ -1,0 +1,28 @@
+{
+	"@type":"Hierarchy",
+	"Name":"AL_2",
+	"Elements":
+	[
+		{
+			"Name":"Asset Life",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Asset Life 1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Asset Life 2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Asset Life 3",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Asset Life 4",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

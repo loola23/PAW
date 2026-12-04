@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_def_rev_lvl_0",
+	"Alias":"full",
+	"Expression":"{TM1FILTERBYLEVEL({TM1DRILLDOWNMEMBER( {[Subclass].[CLS730],[Subclass].[CLS640]}, ALL, RECURSIVE )}, 0)}"
+}

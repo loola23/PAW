@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"zsys_default_static",
+	"Alias":"Full",
+	"Expression":"{[Subclass].[Subclass].[Select],DRILLDOWNMEMBER({[Subclass].[Subclass].[TOT_SVP]} , {[Subclass].[Subclass].[TOT_SVP]} , RECURSIVE)}"
+}

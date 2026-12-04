@@ -1,0 +1,18 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW_Product_Categories_BW002",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP010_P')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP034_P')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP038_P')"
+		}
+	]
+}
