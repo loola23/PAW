@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"z_final_report_BW_Services_Categories",
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('MDC005')"
+		}
+	]
+}

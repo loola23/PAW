@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_cls_level_0_dyn",
+	"Alias":"full",
+	"Expression":"{TM1DRILLDOWNMEMBER( {TM1SubsetBasis()}, ALL, RECURSIVE )}"
+}

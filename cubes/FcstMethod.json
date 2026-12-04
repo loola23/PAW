@@ -1,0 +1,17 @@
+{
+	"@type":"Cube",
+	"Name":"FcstMethod",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Account')"
+		},
+		{
+			"@id":"Dimensions('FcstMethod')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"FcstMethod.views/All.json"
+	]
+}

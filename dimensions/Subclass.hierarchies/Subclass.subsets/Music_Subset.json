@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"Music_Subset",
+	"Alias":"Full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SCLS01004344')"
+		}
+	]
+}

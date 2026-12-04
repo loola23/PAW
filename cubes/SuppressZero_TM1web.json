@@ -1,0 +1,32 @@
+{
+	"@type":"Cube",
+	"Name":"SuppressZero_TM1web",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('organization')"
+		},
+		{
+			"@id":"Dimensions('Channel')"
+		},
+		{
+			"@id":"Dimensions('product')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Revenue')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"SuppressZero_TM1web.views/suppress.json"
+	]
+}

@@ -1,0 +1,7 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW001_ML_Categories",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Expression":"{[Subclass].[Subclass].[BW Total TVs],[Subclass].[Subclass].[BW Total Video],[Subclass].[Subclass].[BW Total Projector],[Subclass].[Subclass].[ML079],[Subclass].[Subclass].[ML067],[Subclass].[Subclass].[BW Total TV, Video and Projectors],[Subclass].[Subclass].[BW Total Audio and Premium],[Subclass].[Subclass].[BW Total Home Theater Accessories],[Subclass].[Subclass].[BW Total Home Theater and Audio],[Subclass].[Subclass].[BW MDC - Services and Other],DRILLDOWNMEMBER({[Subclass].[Subclass].[VP049]} , {[Subclass].[Subclass].[VP049]} , RECURSIVE),[Subclass].[Subclass].[BW001 Product],[Subclass].[Subclass].[BW001 Services],[Subclass].[Subclass].[BW001]}"
+}

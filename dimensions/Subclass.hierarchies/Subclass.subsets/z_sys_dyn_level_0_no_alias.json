@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_dyn_level_0_no_alias",
+	"Expression":"{TM1SORT( {TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {TM1SubsetBasis()}, ALL, RECURSIVE )}, 0)}, ASC)}"
+}

@@ -1,0 +1,14 @@
+{
+	"@type":"Cube",
+	"Name":"subs_test",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('subs')"
+		},
+		{
+			"@id":"Dimensions('Asset Life')"
+		}
+	],
+	"Views@Code.links":[]
+}

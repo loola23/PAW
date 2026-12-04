@@ -1,0 +1,41 @@
+{
+	"@type":"Cube",
+	"Name":"Income Statement Reporting",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Currency Calc')"
+		},
+		{
+			"@id":"Dimensions('Organization Reporting')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Account')"
+		},
+		{
+			"@id":"Dimensions('Version')"
+		}
+	],
+	"ViewStorageMaxMemory":999999999,
+	"ViewStorageMinTime":1,
+	"MeasuresDimension":
+	{
+		"@id":"Dimensions('Currency Calc')"
+	},
+	"TimeDimension":
+	{
+		"@id":"Dimensions('Month')"
+	},
+	"Views@Code.links":
+	[
+		"Income Statement Reporting.views/All.json",
+		"Income Statement Reporting.views/Default.json",
+		"Income Statement Reporting.views/Income Statement - Management.json"
+	]
+}

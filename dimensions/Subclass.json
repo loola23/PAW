@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"Subclass",
+	"Hierarchies@Code.links":
+	[
+		"Subclass.hierarchies/Subclass.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Subclass')/Hierarchies('Subclass')"
+	}
+}

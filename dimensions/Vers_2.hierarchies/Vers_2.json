@@ -1,0 +1,88 @@
+{
+	"@type":"Hierarchy",
+	"Name":"Vers_2",
+	"Elements":
+	[
+		{
+			"Name":"Budget",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Version 2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Variance",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Variance%",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Explanation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Performance Variance",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ccy Exchange Variance",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dashboard",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DashboardCA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Actual",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Target",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Prior Year Actual",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Target vs Prior Year Actual",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Target vs Prior Year Actual %",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Rate Variance",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Volume Variance",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Zero",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Predictive",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Predictivev2",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

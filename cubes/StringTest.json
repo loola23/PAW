@@ -1,0 +1,17 @@
+{
+	"@type":"Cube",
+	"Name":"StringTest",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('AL_2')"
+		},
+		{
+			"@id":"Dimensions('AT_2')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"StringTest.views/Default.json"
+	]
+}

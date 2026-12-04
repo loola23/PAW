@@ -1,0 +1,32 @@
+{
+	"@type":"Cube",
+	"Name":"Asset Life",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Asset Types')"
+		},
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Asset Life')"
+		}
+	],
+	"ViewStorageMaxMemory":999999999,
+	"ViewStorageMinTime":1,
+	"Views@Code.links":
+	[
+		"Asset Life.views/AL_native.json",
+		"Asset Life.views/All.json",
+		"Asset Life.views/Asset Life.json",
+		"Asset Life.views/Default.json",
+		"Asset Life.views/Drill_Asset Life.json",
+		"Asset Life.views/native1.json",
+		"Asset Life.views/zCopyFrom.json",
+		"Asset Life.views/All_Alias.json",
+		"Asset Life.views/All_MI.json",
+		"Asset Life.views/mdx1.json",
+		"Asset Life.views/SSUniversal.json"
+	]
+}

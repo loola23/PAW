@@ -1,0 +1,17 @@
+{
+	"@type":"Subset",
+	"Name":"pub_SVP_MDC_PAC",
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('TOT_SVP')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('MDC000')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('PAC000')"
+		}
+	]
+}
