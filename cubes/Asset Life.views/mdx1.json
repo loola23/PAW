@@ -1,0 +1,22 @@
+{
+	"@type":"MDXView",
+	"Name":"mdx1",
+	"MDX@Code.link":"mdx1.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Asset Types].[Asset Types]": "Caption_Default",
+			"[Version].[Version]": "Caption_Default"
+		},
+		"ContextSets": {
+			"[Version].[Version]": {
+				"IsPublic": true,
+				"SubsetName": "Current"
+			}
+		},
+		"ExpandAboves": {
+			"[Asset Life].[Asset Life]": false,
+			"[Asset Types].[Asset Types]": false,
+			"[Version].[Version]": false
+		}
+	}
+}

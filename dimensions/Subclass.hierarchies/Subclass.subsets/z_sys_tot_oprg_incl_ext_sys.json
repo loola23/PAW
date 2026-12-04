@@ -1,0 +1,20 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_tot_oprg_incl_ext_sys",
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Tot_Oprg_Incl_Ext_Sys')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('MDC000')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('PAC000')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Tot_Oprg_Grp_ID')"
+		}
+	]
+}

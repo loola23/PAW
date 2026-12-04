@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_fy22_bucket_b",
+	"Alias":"full",
+	"Expression":"{FILTER( {TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {TM1SubsetBasis()}, ALL, RECURSIVE )}, 0)}, [Subclass].[COGS_in_FY20_and_FY22] = 0.000000)}"
+}

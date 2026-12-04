@@ -1,0 +1,21 @@
+{
+	"@type":"MDXView",
+	"Name":"zeroout",
+	"MDX@Code.link":"zeroout.mdx",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false,
+	"Meta": {
+		"Aliases": {},
+		"ContextSets": {
+			"[zTestPeriod].[zTestPeriod]": {
+				"Expression": "{[zTestPeriod].[zTestPeriod].MEMBERS}"
+			}
+		},
+		"ExpandAboves": {
+			"[zTestDim].[zTestDim]": false,
+			"[zTestMeasure].[zTestMeasure]": false,
+			"[zTestPeriod].[zTestPeriod]": false
+		}
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_SVP019_classes",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{ORDER(TM1FILTERBYPATTERN(TM1DRILLDOWNMEMBER(DISTINCT(DESCENDANTS([Subclass].[Subclass].[SVP019])) , ALL , RECURSIVE) , \"CLS*\" , \"full\") , [Subclass].[Subclass].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , BASC)}"
+}

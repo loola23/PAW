@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"pub_Tot_SVP_Non_Attach",
+	"Alias":"full",
+	"Expression":"{DRILLDOWNMEMBER({[Subclass].[Subclass].[TOT_SVP_NA]} , {[Subclass].[Subclass].[TOT_SVP_NA]} , RECURSIVE), [Subclass].[Subclass].[External_Systems_Rollups], [Subclass].[Subclass].[BW Product Rollup]}"
+}

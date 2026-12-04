@@ -1,0 +1,92 @@
+{
+	"@type":"NativeView",
+	"Name":"ZeroSuppress_TM1web",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('Year')/Hierarchies('Year')"
+				},
+				"Alias":"Caption_Default",
+				"Expression":"{[Year].[Year].[2022],[Year].[Year].[2023]}"
+			}
+		},
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('Version')/Hierarchies('Version')"
+				},
+				"Alias":"Caption_Default",
+				"Expression":"{[Version].[Version].[Version 1],[Version].[Version].[Actual]}"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('Revenue')/Hierarchies('Revenue')"
+				},
+				"Alias":"Caption_Default",
+				"Expression":"{DRILLDOWNMEMBER({[Revenue].[Revenue].[Cost of Sales]}, {[Revenue].[Revenue].[Cost of Sales]})}"
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('organization')/Hierarchies('organization')/Subsets('Workflow')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('organization')/Hierarchies('organization')/Elements('Total Company')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('Channel')/Hierarchies('Channel')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('Channel')/Hierarchies('Channel')/Elements('Channel Total')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('product')/Hierarchies('product')/Subsets('Phones')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('product')/Hierarchies('product')/Elements('20000')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('Month')/Hierarchies('Month')/Subsets('MY')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('Month')/Hierarchies('Month')/Elements('Year')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":false,
+	"SuppressEmptyRows":false,
+	"FormatString":"",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false
+}

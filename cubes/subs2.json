@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"subs2",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('subs')"
+		},
+		{
+			"@id":"Dimensions('Asset Life')"
+		},
+		{
+			"@id":"Dimensions('Asset Types')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"subs2.views/Default.json"
+	]
+}

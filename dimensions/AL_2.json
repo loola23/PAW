@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"AL_2",
+	"Hierarchies@Code.links":
+	[
+		"AL_2.hierarchies/AL_2.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('AL_2')/Hierarchies('AL_2')"
+	}
+}

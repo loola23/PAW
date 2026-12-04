@@ -1,0 +1,40 @@
+{
+	"@type":"MDXView",
+	"Name":"_Percentage",
+	"MDX@Code.link":"_Percentage.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Account].[Account]": "Caption_Default",
+			"[Month].[Month]": "MEMBER_NAME",
+			"[Version].[Version]": "Caption_Default",
+			"[Year].[Year]": "Caption_Default",
+			"[organization].[organization]": "Caption_Default"
+		},
+		"ContextSets": {
+			"[Currency Calc].[Currency Calc]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[Version].[Version]": {
+				"IsPublic": true,
+				"SubsetName": "Current"
+			},
+			"[Year].[Year]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[organization].[organization]": {
+				"IsPublic": true,
+				"SubsetName": "Workflow"
+			}
+		},
+		"ExpandAboves": {
+			"[Account].[Account]": false,
+			"[Currency Calc].[Currency Calc]": false,
+			"[Month].[Month]": false,
+			"[Version].[Version]": false,
+			"[Year].[Year]": false,
+			"[organization].[organization]": false
+		}
+	}
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_alt_leader_ml",
+	"Expression":"{ TM1SORT ( [Subclass].[ BW Leader ML Rollup ].Children, ASC ) }"
+}

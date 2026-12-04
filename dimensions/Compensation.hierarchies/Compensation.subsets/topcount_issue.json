@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"topcount_issue",
+	"Alias":"Caption_Default",
+	"Expression":"{TOPCOUNT(TM1FILTERBYLEVEL(TM1SUBSETALL([Compensation].[Compensation]) , 1) , 4 , ([Compensation].([Version].[Version].[Budget],[Compensation].[Compensation].[YTD Salary & Bonus])))}"
+}

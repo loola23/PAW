@@ -1,0 +1,24 @@
+{
+	"@type":"Cube",
+	"Name":"Workflow Reporting",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('BI Measure')"
+		},
+		{
+			"@id":"Dimensions('organization')"
+		},
+		{
+			"@id":"Dimensions('Workflow Info')"
+		}
+	],
+	"MeasuresDimension":
+	{
+		"@id":"Dimensions('BI Measure')"
+	},
+	"Views@Code.links":
+	[
+		"Workflow Reporting.views/All.json"
+	]
+}

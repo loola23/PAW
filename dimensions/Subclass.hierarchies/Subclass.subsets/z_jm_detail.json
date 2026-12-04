@@ -1,0 +1,17 @@
+{
+	"@type":"Subset",
+	"Name":"z_jm_detail",
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('CLS140')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('CLS069')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('CLS085')"
+		}
+	]
+}

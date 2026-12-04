@@ -1,0 +1,25 @@
+{
+	"@type":"MDXView",
+	"Name":"All_MI",
+	"MDX@Code.link":"All_MI.mdx",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false,
+	"Meta": {
+		"Aliases": {
+			"[Asset Life].[Asset Life]": "MEMBER_NAME",
+			"[Asset Types].[Asset Types]": "MEMBER_NAME",
+			"[Version].[Version]": "MEMBER_NAME"
+		},
+		"ContextSets": {
+			"[Version].[Version]": {
+				"Expression": "{TM1SubsetToSet([Version].[Version],\"Current\",\"public\")}"
+			}
+		},
+		"ExpandAboves": {
+			"[Asset Life].[Asset Life]": false,
+			"[Asset Types].[Asset Types]": false,
+			"[Version].[Version]": false
+		}
+	}
+}

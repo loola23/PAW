@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"zTestPeriod",
+	"Hierarchies@Code.links":
+	[
+		"zTestPeriod.hierarchies/zTestPeriod.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('zTestPeriod')/Hierarchies('zTestPeriod')"
+	}
+}
