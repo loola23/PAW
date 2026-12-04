@@ -1,0 +1,20 @@
+{
+	"@type":"Hierarchy",
+	"Name":"Test Measure",
+	"Elements":
+	[
+		{
+			"Name":"String",
+			"Type":"String"
+		},
+		{
+			"Name":"Value",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Input",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

@@ -1,0 +1,51 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Year].[Year]": "Caption_Default",
+			"[Compensation].[Compensation]": "Caption_Default",
+			"[Version].[Version]": "Caption_Default",
+			"[organization].[organization]": "Caption_Base",
+			"[Employee Name].[Employee Name]": "Caption_Default"
+		},
+		"ExpandAboves": {
+			"[Month].[Month]": false,
+			"[Year].[Year]": false,
+			"[EmployeeList].[EmployeeList]": false,
+			"[Compensation].[Compensation]": false,
+			"[Version].[Version]": false,
+			"[organization].[organization]": false,
+			"[Employee Name].[Employee Name]": false
+		},
+		"ContextSets": {
+			"[Year].[Year]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[EmployeeList].[EmployeeList]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Version].[Version]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[organization].[organization]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Employee Name].[Employee Name]": {
+				"SubsetName": "Employee List",
+				"IsPublic": true
+			}
+		}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

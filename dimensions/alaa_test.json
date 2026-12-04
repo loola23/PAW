@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"alaa_test",
+	"Hierarchies@Code.links":
+	[
+		"alaa_test.hierarchies/alaa_test.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('alaa_test')/Hierarchies('alaa_test')"
+	}
+}

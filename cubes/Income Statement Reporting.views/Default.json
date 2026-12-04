@@ -1,0 +1,45 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Year].[Year]": "Caption_Default",
+			"[Organization Reporting].[Organization Reporting]": "Caption_Default",
+			"[Version].[Version]": "Caption_Default",
+			"[Account].[Account]": "Caption_Default"
+		},
+		"ExpandAboves": {
+			"[Month].[Month]": false,
+			"[Year].[Year]": false,
+			"[Organization Reporting].[Organization Reporting]": false,
+			"[Currency Calc].[Currency Calc]": false,
+			"[Version].[Version]": false,
+			"[Account].[Account]": false
+		},
+		"ContextSets": {
+			"[Year].[Year]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Organization Reporting].[Organization Reporting]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Currency Calc].[Currency Calc]": {
+				"SubsetName": "All Members",
+				"IsPublic": true
+			},
+			"[Version].[Version]": {
+				"SubsetName": "Current",
+				"IsPublic": true
+			}
+		}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

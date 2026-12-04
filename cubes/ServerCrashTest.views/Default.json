@@ -1,0 +1,32 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Month].[Month]": "MEMBER_NAME",
+			"[Year].[Year]": "MEMBER_NAME",
+			"[Version].[Version]": "MEMBER_NAME"
+		},
+		"ExpandAboves": {
+			"[Month].[Month]": false,
+			"[Year].[Year]": false,
+			"[Test Measure].[Test Measure]": false,
+			"[Version].[Version]": false
+		},
+		"ContextSets": {
+			"[Year].[Year]": {
+				"Expression": "{[Year].[Year].[Y1]}"
+			},
+			"[Version].[Version]": {
+				"Expression": "{[Version].[Version].[Version 1]}"
+			}
+		}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

@@ -1,0 +1,24 @@
+{
+	"@type":"Cube",
+	"Name":"ServerCrashTest",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Test Measure')"
+		}
+	],
+	"Rules@Code.link":"ServerCrashTest.rules",
+	"Views@Code.links":
+	[
+		"ServerCrashTest.views/Default.json"
+	]
+}

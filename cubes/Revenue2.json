@@ -1,0 +1,42 @@
+{
+	"@type":"Cube",
+	"Name":"Revenue2",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('organization')"
+		},
+		{
+			"@id":"Dimensions('Channel')"
+		},
+		{
+			"@id":"Dimensions('product')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Revenue')"
+		},
+		{
+			"@id":"Dimensions('Account')"
+		},
+		{
+			"@id":"Dimensions('Exchange Rate')"
+		},
+		{
+			"@id":"Dimensions('Asset Life')"
+		},
+		{
+			"@id":"Dimensions('Asset Types')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"Revenue2.views/Default.json",
+		"Revenue2.views/MDX.json"
+	]
+}

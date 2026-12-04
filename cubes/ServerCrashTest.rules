@@ -1,0 +1,11 @@
+SKIPCHECK;
+
+['Version':'Version':'Version 1','Year':'Year':'Y1','Test Measure':'Test Measure':'Value'] = N:
+    IF(DB('ServerCrashTest', !Version, !Year, !Month, 'String') @= 'yes',
+        DB('ServerCrashTest', !Version, !Year, !Month, 'Input') \ 12,
+        DB('ServerCrashTest', !Version, !Year, !Month, 'Input'));
+
+
+FEEDERS;
+
+['Version':'Version':'Version 1','Year':'Year':'Y1','Test Measure':'Test Measure':'String'] => ['Test Measure':'Test Measure':'Value'];

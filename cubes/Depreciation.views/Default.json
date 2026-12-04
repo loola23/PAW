@@ -1,0 +1,46 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Year].[Year]": "Caption_Default",
+			"[Depreciation].[Depreciation]": "Caption_Default",
+			"[organization].[organization]": "Caption_Default",
+			"[Version].[Version]": "Caption_Default",
+			"[Asset Types].[Asset Types]": "Caption_Default"
+		},
+		"ExpandAboves": {
+			"[Month].[Month]": false,
+			"[Year].[Year]": false,
+			"[Depreciation].[Depreciation]": false,
+			"[organization].[organization]": false,
+			"[Version].[Version]": false,
+			"[Asset Types].[Asset Types]": false
+		},
+		"ContextSets": {
+			"[Year].[Year]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[organization].[organization]": {
+				"SubsetName": "Workflow",
+				"IsPublic": true
+			},
+			"[Version].[Version]": {
+				"SubsetName": "Current",
+				"IsPublic": true
+			},
+			"[Asset Types].[Asset Types]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			}
+		}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

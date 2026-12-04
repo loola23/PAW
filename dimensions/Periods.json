@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"Periods",
+	"Hierarchies@Code.links":
+	[
+		"Periods.hierarchies/Periods.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Periods')/Hierarchies('Periods')"
+	}
+}

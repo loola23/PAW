@@ -1,0 +1,67 @@
+{
+	"@type":"MDXView",
+	"Name":"MDX",
+	"MDX@Code.link":"MDX.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Year].[Year]": "Caption_Default",
+			"[Channel].[Channel]": "Caption_Default",
+			"[Revenue].[Revenue]": "Caption_Default",
+			"[organization].[organization]": "Caption_Base",
+			"[Version].[Version]": "Caption_Default",
+			"[Account].[Account]": "Caption_Default",
+			"[product].[product]": "Caption_Default",
+			"[Asset Types].[Asset Types]": "Caption_Default"
+		},
+		"ExpandAboves": {
+			"[Year].[Year]": false,
+			"[Asset Life].[Asset Life]": false,
+			"[Channel].[Channel]": false,
+			"[Revenue].[Revenue]": false,
+			"[Exchange Rate].[Exchange Rate]": false,
+			"[organization].[organization]": false,
+			"[Version].[Version]": false,
+			"[Account].[Account]": false,
+			"[product].[product]": false,
+			"[Asset Types].[Asset Types]": false
+		},
+		"ContextSets": {
+			"[Year].[Year]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Asset Life].[Asset Life]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Channel].[Channel]": {
+				"Expression": "{[Channel].[Channel].[Channel Total]}"
+			},
+			"[Exchange Rate].[Exchange Rate]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[organization].[organization]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Version].[Version]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			},
+			"[Account].[Account]": {
+				"Expression": "{DRILLDOWNMEMBER({[Account].[Account].[Statistics]}, {[Account].[Account].[EPS].ANCESTORS}, RECURSIVE)}"
+			},
+			"[Asset Types].[Asset Types]": {
+				"SubsetName": "Default",
+				"IsPublic": true
+			}
+		}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": true,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

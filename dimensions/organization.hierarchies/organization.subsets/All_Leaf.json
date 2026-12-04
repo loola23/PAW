@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"All_Leaf",
+	"Alias":"Caption_Default",
+	"Expression":"TM1IGNORE_BADTUPLES {TM1FILTERBYLEVEL(TM1SUBSETALL([Organization]) , 0)}"
+}

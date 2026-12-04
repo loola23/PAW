@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"CommitTest Dimension 3",
+	"Hierarchies@Code.links":
+	[
+		"CommitTest Dimension 3.hierarchies/CommitTest Dimension 3.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('CommitTest Dimension 3')/Hierarchies('CommitTest Dimension 3')"
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"@type":"MDXView",
+	"Name":"SSWIthMember",
+	"MDX@Code.link":"SSWIthMember.mdx",
+	"Meta": {
+		"Aliases": {
+			"[Version].[Version]": "Caption_Default",
+			"[Asset Types].[Asset Types]": "Caption_Default"
+		},
+		"ExpandAboves": {
+			"[Asset Life].[Asset Life]": false,
+			"[Version].[Version]": false,
+			"[Asset Types].[Asset Types]": false
+		},
+		"ContextSets": {
+			"[Version].[Version]": {
+				"SubsetName": "Current",
+				"IsPublic": true
+			}
+		},
+		"CalculatedMembers": {
+			"[Asset Types].[Asset Types]": [
+				{
+					"MemberID": "[Asset Types].[Asset Types].[1200]",
+					"Caption": "1200",
+					"InsertionPosition": "AFTER"
+				}
+			]
+		}
+	},
+	"ViewExtractSkipRuleValues": false,
+	"ViewExtractSkipConsolidatedValues": false,
+	"ViewExtractSkipZeroes": true,
+	"IsSuppressComputeOnOpen": false,
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false
+}

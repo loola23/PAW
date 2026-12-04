@@ -1,0 +1,14 @@
+{
+	"@type":"Cube",
+	"Name":"test",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Account')"
+		},
+		{
+			"@id":"Dimensions('Allocation Calculation')"
+		}
+	],
+	"Views@Code.links":[]
+}

@@ -1,0 +1,12 @@
+{
+	"@type":"Hierarchy",
+	"Name":"AL",
+	"Elements":
+	[
+		{
+			"Name":"AL",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":[]
+}

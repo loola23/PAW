@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"CommitTest",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('CommitTest Dimension 1')"
+		},
+		{
+			"@id":"Dimensions('CommitTest Dimension 2')"
+		},
+		{
+			"@id":"Dimensions('CommitTest Dimension 3')"
+		},
+		{
+			"@id":"Dimensions('CommitTest Dimension 4')"
+		}
+	],
+	"Views@Code.links":[]
+}
