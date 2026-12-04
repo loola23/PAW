@@ -1,0 +1,34 @@
+{
+	"@type":"NativeView",
+	"Name":"Default",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('AT_2')/Hierarchies('AT_2')"
+				},
+				"Expression":"{EXCEPT([AT_2].[AT_2].MEMBERS , {[AT_2].[AT_2].[Asset Types]} , ALL)}"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"Hierarchy":
+				{
+					"@id":"Dimensions('AL_2')/Hierarchies('AL_2')"
+				},
+				"Expression":"{[AL_2].[AL_2].MEMBERS}"
+			}
+		}
+	],
+	"Titles":[],
+	"SuppressEmptyColumns":false,
+	"SuppressEmptyRows":false,
+	"FormatString":""
+}

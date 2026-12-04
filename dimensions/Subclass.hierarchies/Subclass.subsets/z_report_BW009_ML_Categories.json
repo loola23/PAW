@@ -1,0 +1,30 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW009_ML_Categories",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('ML001')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('ML044')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('ML047')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('ML078')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('BW Unassigned')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('VP027')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('BW Total Unassigned/Home Delivery')"
+		}
+	]
+}

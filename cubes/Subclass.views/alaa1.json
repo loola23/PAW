@@ -1,0 +1,43 @@
+{
+	"@type":"MDXView",
+	"Name":"alaa1",
+	"MDX@Code.link":"alaa1.mdx",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false,
+	"Meta": {
+		"Aliases": {
+			"[Account].[Account]": "Caption_Default",
+			"[Channel].[Channel]": "Caption_Default",
+			"[Version].[Version]": "Caption_Default",
+			"[Year].[Year]": "Caption_Default",
+			"[organization].[organization]": "Caption_Base"
+		},
+		"ContextSets": {
+			"[Account].[Account]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[Channel].[Channel]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[Subclass].[Subclass]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			},
+			"[Version].[Version]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			}
+		},
+		"ExpandAboves": {
+			"[Account].[Account]": false,
+			"[Channel].[Channel]": false,
+			"[Subclass].[Subclass]": false,
+			"[Version].[Version]": false,
+			"[Year].[Year]": false,
+			"[organization].[organization]": false
+		}
+	}
+}

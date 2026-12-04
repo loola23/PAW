@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"xxxxx",
-	"Alias":"MEMBER_NAME",
-	"Expression":"TM1IGNORE_BADTUPLES {[push_crash].[push_crash].MEMBERS}"
-}

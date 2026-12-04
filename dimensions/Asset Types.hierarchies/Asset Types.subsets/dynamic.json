@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"dynamic",
+	"Alias":"Caption_Default",
+	"Expression":"{TM1FILTERBYLEVEL(TM1SUBSETALL([Asset Types]) , 0)}"
+}

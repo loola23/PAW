@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"zTestDim",
+	"Hierarchies@Code.links":
+	[
+		"zTestDim.hierarchies/zTestDim.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('zTestDim')/Hierarchies('zTestDim')"
+	}
+}

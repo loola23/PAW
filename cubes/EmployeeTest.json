@@ -1,0 +1,26 @@
+{
+	"@type":"Cube",
+	"Name":"EmployeeTest",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('organization')"
+		},
+		{
+			"@id":"Dimensions('EmployeeList')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('CurrencyType')"
+		},
+		{
+			"@id":"Dimensions('Employee')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"EmployeeTest.views/Default.json"
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"@type":"Cube",
+	"Name":"Subclass",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Channel')"
+		},
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Account')"
+		},
+		{
+			"@id":"Dimensions('Subclass')"
+		},
+		{
+			"@id":"Dimensions('organization')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"Subclass.views/alaa1.json"
+	]
+}

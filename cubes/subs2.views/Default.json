@@ -1,0 +1,24 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false,
+	"Meta": {
+		"Aliases": {
+			"[Asset Types].[Asset Types]": "Caption_Default"
+		},
+		"ContextSets": {
+			"[Asset Life].[Asset Life]": {
+				"IsPublic": true,
+				"SubsetName": "Default"
+			}
+		},
+		"ExpandAboves": {
+			"[Asset Life].[Asset Life]": false,
+			"[Asset Types].[Asset Types]": false,
+			"[subs].[subs]": false
+		}
+	}
+}

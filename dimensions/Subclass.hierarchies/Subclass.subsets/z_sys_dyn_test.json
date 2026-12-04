@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_dyn_test",
+	"Alias":"full",
+	"Expression":"{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {TM1SubsetBasis()}, ALL, RECURSIVE )}, 0)}"
+}

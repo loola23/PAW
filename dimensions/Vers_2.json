@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"Vers_2",
+	"Hierarchies@Code.links":
+	[
+		"Vers_2.hierarchies/Vers_2.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Vers_2')/Hierarchies('Vers_2')"
+	}
+}

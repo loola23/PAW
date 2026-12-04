@@ -1,0 +1,17 @@
+{
+	"@type":"Cube",
+	"Name":"subs_testcase",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('subs')"
+		},
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Account')"
+		}
+	],
+	"Views@Code.links":[]
+}

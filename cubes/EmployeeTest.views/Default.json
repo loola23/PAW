@@ -1,0 +1,61 @@
+{
+	"@type":"NativeView",
+	"Name":"Default",
+	"Columns":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('Employee')/Hierarchies('Employee')/Subsets('Default')"
+			}
+		}
+	],
+	"Rows":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('EmployeeList')/Hierarchies('EmployeeList')/Subsets('Default')"
+			}
+		}
+	],
+	"Titles":
+	[
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('organization')/Hierarchies('organization')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('organization')/Hierarchies('organization')/Elements('Total Company')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('Year')/Hierarchies('Year')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('Y1')"
+			}
+		},
+		{
+			"Subset":
+			{
+				"@id":"Dimensions('CurrencyType')/Hierarchies('CurrencyType')/Subsets('Default')"
+			},
+			"Selected":
+			{
+				"@id":"Dimensions('CurrencyType')/Hierarchies('CurrencyType')/Elements('Reporting')"
+			}
+		}
+	],
+	"SuppressEmptyColumns":false,
+	"SuppressEmptyRows":false,
+	"FormatString":"",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false
+}

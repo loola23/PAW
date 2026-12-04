@@ -1,0 +1,26 @@
+{
+	"@type":"MDXView",
+	"Name":"All_Alias",
+	"MDX@Code.link":"All_Alias.mdx",
+	"IsAutocalculate": true,
+	"IsDeferComputeOnLeafDataEntry": false,
+	"IsSuppressComputeOnOpen": false,
+	"Meta": {
+		"Aliases": {
+			"[Asset Life].[Asset Life]": "Caption_Default",
+			"[Asset Types].[Asset Types]": "Caption_Default",
+			"[Version].[Version]": "Caption_Default"
+		},
+		"ContextSets": {
+			"[Version].[Version]": {
+				"IsPublic": true,
+				"SubsetName": "Current"
+			}
+		},
+		"ExpandAboves": {
+			"[Asset Life].[Asset Life]": false,
+			"[Asset Types].[Asset Types]": false,
+			"[Version].[Version]": false
+		}
+	}
+}

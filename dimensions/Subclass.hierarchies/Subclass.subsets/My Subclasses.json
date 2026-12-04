@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"My Subclasses",
+	"Alias":"full",
+	"Expression":"{FILTER( {DISTINCT({TM1DRILLDOWNMEMBER( {[Subclass].[TOT_OPRG_GRP_ID]}, ALL, RECURSIVE )})}, [z_sys_user_subclass].(StrToMember(\"[}Clients].[\"+USERNAME+\"]\"),[View].[Comment]) = \"1\" ) }\r\r"
+}

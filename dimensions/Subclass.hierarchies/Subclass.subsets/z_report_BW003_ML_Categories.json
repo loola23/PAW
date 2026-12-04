@@ -1,0 +1,7 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW003_ML_Categories",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Expression":"{DRILLDOWNMEMBER({[Subclass].[Subclass].[VP046]} , {[Subclass].[Subclass].[VP046]} , RECURSIVE),[Subclass].[Subclass].[BW003 Product],[Subclass].[Subclass].[BW003 Services],[Subclass].[Subclass].[BW003]}"
+}

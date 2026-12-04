@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_alt_haccs_exclude",
+	"Expression":"{[subclass].[CLS109], [subclass].[CLS299], [subclass].[CLS387], [subclass].[CLS398],[subclass].[CLS397],[subclass].[CLS400]}"
+}
