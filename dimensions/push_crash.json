@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"push_crash",
+	"Hierarchies@Code.links":
+	[
+		"push_crash.hierarchies/push_crash.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('push_crash')/Hierarchies('push_crash')"
+	}
+}

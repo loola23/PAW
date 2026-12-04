@@ -1,0 +1,32 @@
+#region Prolog
+
+## Create test dimension with 4 elements
+
+sDimensionName = 'test';
+sDefaultHierarchyName = 'test';
+sAlternateHierarchyName = 'temp-test';
+
+IF( DimensionExists( sDimensionName ) = 1 );
+    DimensionDestroy( sDimensionName );
+ENDIF;    
+
+     DimensionCreate( sDimensionName );
+     AttrInsert( sDimensionName, '', 'alias2', 'A' );
+     AttrInsert( sDimensionName, '', 'alias1', 'A');
+    
+
+#####################################################################################################
+### Add elements in dimension
+#####################################################################################################
+ HierarchyElementInsert(sDimensionName, sDefaultHierarchyName, '', 'test1', 'C');
+ HierarchyElementInsert(sDimensionName, sDefaultHierarchyName, '', 'test2', 'C');
+ HierarchyElementInsert(sDimensionName, sDefaultHierarchyName, '', 'test3', 'N');
+ HierarchyElementInsert(sDimensionName, sDefaultHierarchyName, '', 'test4', 'N');
+
+ HierarchyElementComponentAdd(sDimensionName, sDefaultHierarchyName, 'test1', 'test2', 1 );
+ HierarchyElementComponentAdd(sDimensionName, sDefaultHierarchyName, 'test1', 'test3', 1 );
+ HierarchyElementComponentAdd(sDimensionName, sDefaultHierarchyName, 'test2', 'test4', 1 );
+
+
+
+#endregion
