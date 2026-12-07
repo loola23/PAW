@@ -1,0 +1,60 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_AltSvc_Total",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('AppleCare (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('GSP (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Microsoft Complete (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SamsungCare+ (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Standalone Warranty (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('In Home Services (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('In Store Services (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Standalone Services (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('CLS299')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('CLS398')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Delivery (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Legacy Membership (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Totaltech (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Membership (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Repair (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Other (AltSvc)')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('Alt Services')"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"@type":"Cube",
+	"Name":"ZRound",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('zTestDim')"
+		},
+		{
+			"@id":"Dimensions('zTestMeasure')"
+		},
+		{
+			"@id":"Dimensions('zTestPeriod')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"ZRound.views/zeroout.json",
+		"ZRound.views/zeroout2.json"
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"AssetLifeDuplicate",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('AT_2')"
+		},
+		{
+			"@id":"Dimensions('Vers_2')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('AL_2')"
+		}
+	],
+	"Views@Code.links":[]
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_psprenewal",
+	"Expression":"{FILTER( {TM1DRILLDOWNMEMBER( {[Subclass].[TOT_OPRG_GRP_ID]}, ALL, RECURSIVE )}, [Subclass].[PSP_Renewal] <> \"\")}"
+}

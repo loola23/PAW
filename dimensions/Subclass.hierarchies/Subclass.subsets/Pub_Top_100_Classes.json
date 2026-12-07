@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Pub_Top_100_Classes",
+	"Alias":"Full",
+	"Expression":"{FILTER(TM1DRILLDOWNMEMBER({TM1SubsetToSet([Subclass].[Subclass] , \"Pub_All_Classes\" , \"public\")}, ALL, RECURSIVE), ([Subclass].[Subclass].CURRENTMEMBER.PROPERTIES(\"Top_100_Class\") = \"1\"))}"
+}

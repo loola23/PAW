@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Pub_All_Subclasses_Incl_Ext",
+	"Alias":"full",
+	"Expression":"{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {TM1SubsetBasis()}, ALL, RECURSIVE )}, 0)}"
+}

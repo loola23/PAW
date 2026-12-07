@@ -1,0 +1,17 @@
+{
+	"@type":"Cube",
+	"Name":"000_sandbox_test",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Asset Life')"
+		},
+		{
+			"@id":"Dimensions('Asset Types')"
+		},
+		{
+			"@id":"Dimensions('Allocation List')"
+		}
+	],
+	"Views@Code.links":[]
+}

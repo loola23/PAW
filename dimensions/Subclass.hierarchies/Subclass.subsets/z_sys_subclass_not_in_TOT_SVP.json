@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_subclass_not_in_TOT_SVP",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{EXCEPT(TM1FILTERBYLEVEL(FILTER(TM1SUBSETALL([Subclass]) , LEFT([Subclass].CURRENTMEMBER.NAME , 4) = \"SCLS\") , 0) , TM1FILTERBYLEVEL(DESCENDANTS([Subclass].[TOT_SVP]) , 0))}"
+}

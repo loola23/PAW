@@ -1,0 +1,7 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW002_ML_Categories",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Expression":"{DRILLDOWNMEMBER({[Subclass].[Subclass].[VP009]} , {[Subclass].[Subclass].[VP009]} , RECURSIVE),DRILLDOWNMEMBER({[Subclass].[Subclass].[VP039]} , {[Subclass].[Subclass].[VP039]} , RECURSIVE),DRILLDOWNMEMBER({[Subclass].[Subclass].[VP048]} , {[Subclass].[Subclass].[VP048]} , RECURSIVE),DRILLDOWNMEMBER({[Subclass].[Subclass].[BW VP050 - VP - Electrify (less tools)]} , {[Subclass].[Subclass].[BW VP050 - VP - Electrify (less tools)]} , RECURSIVE),[Subclass].[Subclass].[BW002 Product],[Subclass].[Subclass].[BW002 Services],[Subclass].[Subclass].[BW002]}"
+}

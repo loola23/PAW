@@ -1,0 +1,69 @@
+{
+	"@type":"Hierarchy",
+	"Name":"AT_2",
+	"Elements":
+	[
+		{
+			"Name":"Asset Types",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"1200 Furniture",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"1210 Computers",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"1220 Autos",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"1230 Buildings",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"1240 Machinery & Equip",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"1250 Land",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Asset Types",
+			"ComponentName":"1200 Furniture",
+			"Weight":1
+		},
+		{
+			"ParentName":"Asset Types",
+			"ComponentName":"1210 Computers",
+			"Weight":1
+		},
+		{
+			"ParentName":"Asset Types",
+			"ComponentName":"1220 Autos",
+			"Weight":1
+		},
+		{
+			"ParentName":"Asset Types",
+			"ComponentName":"1230 Buildings",
+			"Weight":1
+		},
+		{
+			"ParentName":"Asset Types",
+			"ComponentName":"1240 Machinery & Equip",
+			"Weight":1
+		},
+		{
+			"ParentName":"Asset Types",
+			"ComponentName":"1250 Land",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

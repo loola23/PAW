@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Git_Issue",
+	"Alias":"MEMBER_NAME",
+	"Expression":"TM1SORT(TM1FILTERBYLEVEL(DESCENDANTS([depreciation].[depreciation].MEMBERS) , 0) , ASC)}\r"
+}
