@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_TV_and_Appliances_classes",
+	"Alias":"full",
+	"Expression":"{TM1FILTERBYPATTERN(TM1DRILLDOWNMEMBER({{DISTINCT({DESCENDANTS([Subclass].[Subclass].[ML014])})},{DISTINCT({DESCENDANTS([Subclass].[Subclass].[ML031])})},{DISTINCT({DESCENDANTS([Subclass].[Subclass].[ML032])})},{DISTINCT({DESCENDANTS([Subclass].[Subclass].[ML155])})},{DISTINCT({DESCENDANTS([Subclass].[Subclass].[ML156])})}}, ALL, RECURSIVE),\"CLS*\",\"full\")}"
+}

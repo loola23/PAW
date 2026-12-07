@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"zTest Scenario_JPDBError2",
+	"Hierarchies@Code.links":
+	[
+		"zTest Scenario_JPDBError2.hierarchies/zTest Scenario_JPDBError2.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('zTest Scenario_JPDBError2')/Hierarchies('zTest Scenario_JPDBError2')"
+	}
+}

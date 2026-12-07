@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_temp_clear_non_inv_view",
+	"Expression":"{FILTER(TM1SubsetAll([Subclass].[Subclass]), (IIF([Subclass].[Subclass].CURRENTMEMBER.PROPERTIES(\"Non Inventory Flag\")=\"\", 0.0, STRTOVALUE([Subclass].[Subclass].CURRENTMEMBER.PROPERTIES(\"Non Inventory Flag\"))) = 1))}"
+}

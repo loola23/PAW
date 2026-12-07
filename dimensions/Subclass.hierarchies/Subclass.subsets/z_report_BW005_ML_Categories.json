@@ -1,0 +1,7 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW005_ML_Categories",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Expression":"{[Subclass].[Subclass].[ML106],[Subclass].[Subclass].[ML163],[Subclass].[Subclass].[ML165],[Subclass].[Subclass].[ML171],[Subclass].[Subclass].[VP040],DRILLDOWNMEMBER({[Subclass].[Subclass].[VP041]} , {[Subclass].[Subclass].[VP041]} , RECURSIVE),[Subclass].[Subclass].[ML013],[Subclass].[Subclass].[ML064],[Subclass].[Subclass].[ML101],[Subclass].[Subclass].[ML136],[Subclass].[Subclass].[ML137],[Subclass].[Subclass].[VP007],DRILLDOWNMEMBER({[Subclass].[Subclass].[VP010]} , {[Subclass].[Subclass].[VP010]} , RECURSIVE),[Subclass].[Subclass].[BW005 Product],[Subclass].[Subclass].[BW005 Services],[Subclass].[Subclass].[BW005]}"
+}

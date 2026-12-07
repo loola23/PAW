@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"My Subclasses_lvl_1",
+	"Alias":"full",
+	"Expression":"{TM1SORT ({TM1FILTERBYLEVEL( {DISTINCT ({TM1DRILLDOWNMEMBER( {{FILTER( {TM1DRILLDOWNMEMBER( {[Subclass].[TOT_OPRG_GRP_ID]}, ALL, RECURSIVE )}, [z_sys_user_subclass].(StrToMember(\"[}Clients].[\"+USERNAME+\"]\"),[View].[Comment]) = \"1\" ) } }, ALL, RECURSIVE )})}, 1)}, ASC )}"
+}

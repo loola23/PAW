@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"z_mp_scls_dyn",
+	"Alias":"zsys_mp_scls_per_ml",
+	"Expression":"{TM1FILTERBYPATTERN(TM1FILTERBYLEVEL(TM1DRILLDOWNMEMBER({[Subclass].[Subclass].[Tot_Oprg_Grp_ID]} , ALL , RECURSIVE) , 0) , \"*ML*\" , \"zsys_mp_scls_per_ml\")}"
+}

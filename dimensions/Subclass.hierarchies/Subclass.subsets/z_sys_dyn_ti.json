@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_dyn_ti",
+	"Expression":"{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( { [Subclass].[ TOT_OPRG_GRP_ID] }, ALL, RECURSIVE )}, 0)}"
+}

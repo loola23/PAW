@@ -1,0 +1,15 @@
+{
+	"@type":"Subset",
+	"Name":"z_report_BW_Services_Categories_BW007",
+	"ExpandAbove":true,
+	"Alias":"full",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP013_S')"
+		},
+		{
+			"@id":"Dimensions('Subclass')/Hierarchies('Subclass')/Elements('SVP035_S')"
+		}
+	]
+}

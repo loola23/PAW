@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"z_sys_leader",
+	"Expression":"{ DESCENDANTS([Subclass].[ BW Leader ML Rollup ] , 1 , AFTER) }"
+}
